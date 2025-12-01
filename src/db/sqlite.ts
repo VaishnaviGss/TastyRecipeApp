@@ -9,7 +9,6 @@ export const getDbOrNull = () => {
   if (Platform.OS === "web") return null;
   try {
     if (!db) {
-      // Prefer async/sync open that supports execAsync/runAsync in Expo SDK >= 51
       db = SQLite.openDatabaseSync
         ? SQLite.openDatabaseSync("recipes.db")
         : (SQLite as any).openDatabaseAsync?.("recipes.db");

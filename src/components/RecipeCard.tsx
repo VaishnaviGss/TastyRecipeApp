@@ -19,9 +19,9 @@ export default function RecipeCard({ id, title, thumbnail }: Props) {
       }
       className="bg-white dark:bg-slate-800 rounded-lg overflow-hidden shadow mb-3"
     >
-      {thumbnail ? (
+      {thumbnail && (
         <Image source={{ uri: thumbnail }} className="w-full h-40" />
-      ) : null}
+      ) }
       <View className="p-3">
         <Text className="text-base font-semibold dark:text-white">{title}</Text>
       </View>

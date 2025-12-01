@@ -13,7 +13,7 @@ export default function CategoryCard({ name, thumb, onPress }: Props) {
       onPress={onPress}
       className="bg-white dark:bg-slate-800 rounded-lg overflow-hidden shadow mb-3 flex-row items-center"
     >
-      {thumb ? <Image source={{ uri: thumb }} className="w-16 h-16" /> : null}
+      {thumb && <Image source={{ uri: thumb }} className="w-16 h-16" />}
       <View className="p-3">
         <Text className="text-base font-semibold dark:text-white">{name}</Text>
       </View>
