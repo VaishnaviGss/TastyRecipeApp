@@ -51,6 +51,7 @@ export default function RecipeDetailsScreen() {
             `SELECT id, title, category, area, instructions, ingredients, thumbnail, sourceUrl, youtubeUrl, isUserCreated FROM recipes WHERE id = ? LIMIT 1`,
             [id]
           );
+
           setLocalRecipe(rows?.[0] || null);
           setFav(await isFavorite(String(id)));
         }
@@ -71,14 +72,14 @@ export default function RecipeDetailsScreen() {
     }
   };
 
-  if (isLoading)
-    return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-white dark:bg-slate-900">
-        <Text className="dark:text-white">Loading...</Text>
-      </SafeAreaView>
-    );
+  // if (isLoading)
+  //   return (
+  //     <SafeAreaView className="flex-1 items-center justify-center bg-white dark:bg-slate-900">
+  //       <Text className="dark:text-white">Loading...</Text>
+  //     </SafeAreaView>
+  //   );
   // If API does not have the recipe, try local DB
-  if (error || (!meal && !localRecipe))
+  if (!meal && !localRecipe)
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-white dark:bg-slate-900">
         <Text className="dark:text-white">Error loading recipe.</Text>
@@ -104,8 +105,10 @@ export default function RecipeDetailsScreen() {
         {thumb ? (
           <Image source={{ uri: thumb }} className="w-full h-56 rounded-lg" />
         ) : null}
-        <View className="mt-3 flex-row items-center justify-between">
-          <Text className="text-2xl font-bold dark:text-white">{title}</Text>
+        <View className="mt-3 flex-row  items-center justify-between">
+          <Text className="text-2xl w-[70%] font-bold  dark:text-white">
+            {title}
+          </Text>
           <TouchableOpacity
             onPress={toggleFavorite}
             className={`px-3 py-2 rounded ${

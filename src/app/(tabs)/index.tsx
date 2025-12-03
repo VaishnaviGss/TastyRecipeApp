@@ -14,7 +14,6 @@ import {
   useMealsByCategory,
   useRandomMeal,
 } from "../../hooks/useRecipes";
-
 const Index = () => {
   const random = useRandomMeal();
   const categories = useMealCategories();
@@ -23,12 +22,12 @@ const Index = () => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const byCategory = useMealsByCategory(selectedCategory || "");
 
-  // Preselect first category and reorder chips so selected appears first
   React.useEffect(() => {
     if (!selectedCategory && categories.data?.categories?.length) {
       setSelectedCategory(categories.data.categories[0].strCategory);
     }
   }, [categories.data, selectedCategory]);
+
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-slate-900">
       <ScrollView className="flex-1">

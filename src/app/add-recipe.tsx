@@ -64,7 +64,7 @@ export default function AddRecipeScreen() {
       return;
     }
     const res = await ImagePicker.launchCameraAsync({
-      mediaTypes: ["videos"],
+      mediaTypes: ["videos", "images"],
       quality: 0.8,
     });
     if (!res.canceled && res.assets?.[0]?.uri) {
